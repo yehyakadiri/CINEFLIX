@@ -1,0 +1,612 @@
+/* home.css - Cineflix Responsive Styles */
+
+/* Global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0; 
+  left: 0;
+  width: 100%;
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+}
+
+.cineflix-logo {
+  font-size: 1.8rem;
+  font-family: 'Cinzel Decorative', serif;
+  color: gold;
+  text-shadow: 0 0 10px gold, 0 0 25px #ffcc00;
+}
+
+.nav-links {
+  display: flex; 
+  list-style: none; 
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: white; 
+  text-decoration: none; 
+  font-size: 1rem;
+  position: relative;
+  padding: 8px 0;
+}
+
+.nav-links a::after {
+  content: ""; 
+  position: absolute; 
+  left: 0; 
+  bottom: 0;
+  width: 0; 
+  height: 2px; 
+  background: gold;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after { 
+  width: 100%; 
+}
+
+.icons {
+  display: flex;
+  gap: 15px;
+  position: relative;
+  z-index: 1001;
+}
+
+.icon {
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* Hero */
+.home_top {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+  padding: 0 20px;
+  /* Base gradient (dark cinematic) */
+  background: linear-gradient(145deg, #0a0a0a 0%, #131313 40%, #000 100%);
+}
+
+/* Animated glow + light sweep layer */
+.home_top::before,
+.home_top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Slow moving gradient glow */
+.home_top::before {
+  background: radial-gradient(60rem 60rem at var(--gx, 20%) var(--gy, 40%), rgba(255,215,0,0.12), transparent 60%),
+              radial-gradient(50rem 50rem at var(--hx, 80%) var(--hy, 60%), rgba(255,69,0,0.10), transparent 60%);
+  animation: glowMove 16s ease-in-out infinite;
+}
+
+/* Diagonal light sweep */
+.home_top::after {
+  background: linear-gradient(110deg, rgba(255,255,255,0) 30%, rgba(255,215,0,0.10) 50%, rgba(255,255,255,0) 70%);
+  transform: translateX(-100%);
+  animation: sweep 7s linear infinite;
+}
+
+@keyframes glowMove {
+  0%   { --gx: 18%; --gy: 38%; --hx: 82%; --hy: 62%; }
+  50%  { --gx: 70%; --gy: 30%; --hx: 30%; --hy: 70%; }
+  100% { --gx: 18%; --gy: 38%; --hx: 82%; --hy: 62%; }
+}
+
+@keyframes sweep {
+  0%   { transform: translateX(-120%) rotate(0.001deg); }
+  100% { transform: translateX(120%)  rotate(0.001deg); }
+}
+
+/* Keep your hero content above the animated layers */
+.hero-content { 
+  position: relative; 
+  z-index: 1; 
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem; 
+  margin-bottom: 1rem; 
+  animation: fadeDown 1.2s ease;
+}
+
+.hero-content p {
+  font-size: 1.2rem; 
+  margin-bottom: 2rem; 
+  animation: fadeUp 1.5s ease;
+}
+
+.scroll-btn {
+  padding: 12px 25px; 
+  font-size: 1.1rem;
+  background: gold; 
+  color: black; 
+  border: none; 
+  border-radius: 25px;
+  cursor: pointer; 
+  transition: 0.3s;
+  min-width: 160px;
+}
+
+.scroll-btn:hover { 
+  background: #ff6600; 
+  color: #fff; 
+}
+
+/* Animations */
+@keyframes fadeDown { 
+  from {
+    opacity:0; 
+    transform:translateY(-30px);
+  } 
+  to {
+    opacity:1; 
+    transform:translateY(0);
+  } 
+}
+
+@keyframes fadeUp { 
+  from {
+    opacity:0; 
+    transform:translateY(30px);
+  } 
+  to {
+    opacity:1; 
+    transform:translateY(0);
+  } 
+}
+
+/* About */
+.about-section {
+  padding: 5rem 2rem;
+  text-align: center;
+  background: #111;
+}
+
+.about-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 15px #ffcc00;
+}
+
+.about-section p {
+  max-width: 700px; 
+  margin: 1.5rem auto;
+  font-size: 1.1rem; 
+  line-height: 1.6;
+}
+
+.about-btn {
+  padding: 12px 25px; 
+  background: gold; 
+  color: black;
+  text-decoration: none; 
+  border-radius: 25px;
+  font-weight: bold; 
+  transition: 0.3s;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.about-btn:hover { 
+  background: #ff6600; 
+  color: #fff; 
+}
+
+/* Contact */
+.contact-section {
+  text-align: center; 
+  padding: 3rem 2rem;
+  background: #000;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.contact-section h2 { 
+  font-size: 2rem; 
+  margin-bottom: 1.5rem; 
+}
+
+.contact-section p { 
+  margin: 0.8rem 0; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-icons { 
+  margin: 1.5rem 0; 
+}
+
+.social-icons a { 
+  color: white; 
+  margin: 0 12px; 
+  font-size: 1.5rem; 
+  transition: 0.3s; 
+  display: inline-block;
+}
+
+.social-icons a:hover { 
+  color: gold; 
+  transform: translateY(-3px);
+}
+
+.copy { 
+  margin-top: 1.5rem; 
+  font-size: 0.9rem; 
+  color: #aaa; 
+}
+
+/* Login Form */
+.login-popup, .signup-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-container, .signup-container {
+  background: #111;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.signup-container {
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-login, .close-signup {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.login-container h2, .signup-container h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: gold;
+}
+
+.input-group, .signup-form-group {
+  margin-bottom: 1.2rem;
+}
+
+.input-group label, .signup-form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.input-group input, .signup-form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background: #222;
+  color: white;
+  font-size: 1rem;
+}
+
+.btn, .signup-btn {
+  width: 100%;
+  padding: 12px;
+  background: gold;
+  color: black;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+.btn:hover, .signup-btn:hover {
+  background: #ff6600;
+  color: white;
+}
+
+.login-links, .signup-login-link {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.login-links a, .signup-login-link a {
+  color: gold;
+  text-decoration: none;
+}
+
+.login-links a:hover, .signup-login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Enhanced Remember Me checkbox */
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.remember-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #444;
+  border-radius: 3px;
+  background-color: #222;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.remember-checkbox:checked {
+  background-color: gold;
+  border-color: gold;
+}
+
+.remember-checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  color: black;
+  font-size: 14px;
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.remember-checkbox:hover {
+  border-color: #888;
+}
+
+.remember-checkbox:checked:hover {
+  background-color: #ffcc00;
+  border-color: #ffcc00;
+}
+
+.remember-label {
+  font-size: 0.9rem;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.signup-gender-group {
+  display: flex;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.signup-gender-option {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+  border: 1px solid #c62828;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .hero-content h1 { 
+    font-size: 2.2rem; 
+  }
+  
+  .hero-content p { 
+    font-size: 1.1rem; 
+  }
+  
+  .nav-links {
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Navbar */
+  .menu-toggle {
+    display: block;
+  }
+  
+  .nav-links { 
+    position: fixed;
+    top: 70px; 
+    right: -100%;
+    flex-direction: column; 
+    background: rgba(0, 0, 0, 0.95); 
+    width: 250px; 
+    height: 100vh;
+    padding: 2rem;
+    transition: right 0.3s ease;
+    backdrop-filter: blur(10px);
+    justify-content: flex-start;
+    gap: 2rem;
+  }
+  
+  .nav-links.active { 
+    right: 0;
+  }
+  
+  .navbar {
+    padding: 15px;
+  }
+  
+  .cineflix-logo {
+    font-size: 1.6rem;
+  }
+
+  /* Hero */
+  .hero-content h1 { 
+    font-size: 2rem; 
+  }
+  
+  .hero-content p { 
+    font-size: 1rem; 
+  }
+  
+  .scroll-btn { 
+    font-size: 1rem; 
+    padding: 10px 20px; 
+  }
+
+  /* About */
+  .about-section h2 { 
+    font-size: 1.8rem; 
+  }
+  
+  .about-section p { 
+    font-size: 1rem; 
+    padding: 0 1rem; 
+  }
+
+  /* Contact */
+  .contact-section h2 { 
+    font-size: 1.6rem; 
+  }
+  
+  .social-icons a { 
+    font-size: 1.4rem; 
+    margin: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Hero */
+  .hero-content h1 { 
+    font-size: 1.8rem; 
+  }
+  
+  .hero-content p { 
+    font-size: 0.95rem; 
+  }
+  
+  .scroll-btn { 
+    font-size: 0.9rem; 
+    padding: 10px 18px; 
+    min-width: 140px;
+  }
+
+  /* About */
+  .about-section { 
+    padding: 4rem 1.5rem;
+  }
+  
+  .about-section h2 { 
+    font-size: 1.6rem; 
+  }
+  
+  .about-section p { 
+    font-size: 0.95rem; 
+  }
+  
+  .about-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  /* Contact */
+  .contact-section { 
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .contact-section h2 { 
+    font-size: 1.5rem; 
+  }
+  
+  .contact-section p {
+    font-size: 0.9rem;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .copy { 
+    font-size: 0.85rem; 
+  }
+  
+  /* Login Form */
+  .login-container, .signup-container {
+    padding: 1.5rem;
+  }
+  
+  .login-container h2, .signup-container h2 {
+    font-size: 1.3rem;
+  }
+  
+  .input-group input, .signup-form-group input {
+    padding: 10px;
+  }
+  
+  .btn, .signup-btn {
+    padding: 10px;
+  }
+  
+  .signup-gender-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
